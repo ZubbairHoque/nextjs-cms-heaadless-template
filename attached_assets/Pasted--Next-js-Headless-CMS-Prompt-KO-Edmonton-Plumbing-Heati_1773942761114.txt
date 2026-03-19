@@ -1,0 +1,491 @@
+# Next.js Headless CMS Prompt — KO Edmonton Plumbing & Heating Ltd
+
+## Project Overview
+
+Build a modern, production-ready Next.js website for **KO Edmonton Plumbing and Heating Ltd** — a local plumbing and heating maintenance company based in Edmonton, London. The site will use a **local JSON file as the data source** (acting as a lightweight headless CMS), served via Next.js API routes, and consumed by the frontend using the REST API pattern.
+
+This follows the `next-wp` headless architecture pattern (Next.js 15+, App Router, TypeScript, Tailwind CSS v4, shadcn/ui), but replaces WordPress with a structured local JSON data file.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 15+ (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4 + shadcn/ui components
+- **Design System:** craft-ds (`Section`, `Container`, `Prose` layout primitives)
+- **Icons:** lucide-react
+- **Data Layer:** Local JSON file (`/data/site.json`) exposed via Next.js API route handlers
+- **Font:** Inter (Google Fonts via `next/font`)
+- **Theme:** Light/dark mode via `next-themes`
+- **Deployment:** Vercel (standalone output)
+
+---
+
+## Data Architecture
+
+### JSON Data File: `/data/site.json`
+
+Create a single structured JSON file that serves as the CMS. Structure it as follows:
+
+```json
+{
+  "business": {
+    "name": "KO Edmonton Plumbing and Heating Ltd",
+    "tagline": "Your Trusted Local Plumbers in Edmonton, London",
+    "phone": "07888 862245",
+    "email": "bookings@plumberedmonton.co.uk",
+    "address": "82 Galahad Rd, London N9 9WL",
+    "area": "Edmonton, London Borough of Enfield",
+    "hours": "Open 24 hours, 7 days a week",
+    "founded": "Over 10 years of experience",
+    "logo": "/images/logo.png",
+    "og_image": "https://assets.cdn.filesafe.space/DbcoegXHS3OWEMS2tXZe/media/67d1f9d79138271b48e93d1d.jpeg",
+    "social": {
+      "facebook": "https://www.facebook.com/profile.php?id=61564830341051",
+      "twitter": "https://x.com/koedmontonplumb"
+    }
+  },
+  "hero": {
+    "headline": "Plumbers Edmonton | KO Edmonton Plumbing and Heating Ltd",
+    "subheadline": "Looking for a trusted plumbing company near you in Edmonton?",
+    "body": "At KO Edmonton Plumbing and Heating Ltd, we're proud to be an independent, top-rated local business that's open now and ready to help 24 hours a day. Whether it's a leaky water line, clogged drain, or a full-scale installation, our team provides reliable residential plumbing services at a fair cost, with online estimates available for your convenience.",
+    "cta_primary": { "label": "Call Us Now", "href": "tel:07888862245" },
+    "cta_secondary": { "label": "Get a Free Quote", "href": "/contact" },
+    "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DbcoegXHS3OWEMS2tXZe/media/67d1f9d79138271b48e93d1d.jpeg"
+  },
+  "services": [
+    {
+      "slug": "leak-repair",
+      "title": "Leak Repair",
+      "icon": "droplets",
+      "short_description": "Fast identification and repair of water leaks in pipes, taps, and fixtures.",
+      "full_description": "Leak repair services quickly identify and fix water leaks in pipes, taps, and fixtures. Skilled plumbers use advanced tools to detect hidden leaks and prevent water damage. Timely repairs reduce water waste, lower utility bills, and protect your home or business from costly structural issues.",
+      "href": "/services/leak-repair"
+    },
+    {
+      "slug": "drain-cleaning",
+      "title": "Drain Cleaning",
+      "icon": "filter",
+      "short_description": "Remove clogs and buildup from pipes, restoring proper water flow.",
+      "full_description": "Drain cleaning services remove clogs and buildup from pipes, restoring proper water flow. We use drain snakes and hydro-jetting to clear debris and prevent blockages. Regular cleaning reduces foul odours, prevents backups, and keeps your plumbing system running smoothly.",
+      "href": "/services/drain-cleaning"
+    },
+    {
+      "slug": "blocked-drains",
+      "title": "Blocked Drains",
+      "icon": "alert-circle",
+      "short_description": "Expert blocked drain clearing for residential and commercial properties.",
+      "full_description": "Blocked drains can cause serious disruption and water damage. Our team uses professional equipment to locate and clear blockages quickly and efficiently.",
+      "href": "/services/blocked-drains"
+    },
+    {
+      "slug": "boiler-repair-installation",
+      "title": "Boiler Repair & Installation",
+      "icon": "flame",
+      "short_description": "Ensure reliable heating and hot water with expert boiler services.",
+      "full_description": "Boiler repair and installation services ensure reliable heating and hot water. Expert plumbers fix leaks, pressure issues, and faulty parts. New boiler installations improve energy efficiency and reduce costs. Professional service ensures safe, consistent heating for homes and businesses year-round.",
+      "href": "/services/boiler-repair-installation"
+    },
+    {
+      "slug": "toilet-repair-replacement",
+      "title": "Toilet Repair & Replacement",
+      "icon": "wrench",
+      "short_description": "Fix leaks, clogs, and flushing issues or install a new toilet.",
+      "full_description": "Toilet repair and installation services fix leaks, clogs, and flushing issues, ensuring reliable performance. Skilled plumbers replace faulty parts, seal leaks, or install new toilets efficiently. Quality service prevents water waste and maintains a clean, efficient bathroom.",
+      "href": "/services/toilet-repair-replacement"
+    },
+    {
+      "slug": "tap-repair-replacement",
+      "title": "Tap Repair & Replacement",
+      "icon": "droplet",
+      "short_description": "Fix leaks, drips, and faulty fixtures or install brand new taps.",
+      "full_description": "Tap repair and installation services fix leaks, drips, and faulty fixtures. Professionals replace worn-out washers, seals, or install new taps to enhance functionality and style. Expert service helps prevent water wastage and reduce utility bills.",
+      "href": "/services/tap-repair-replacement"
+    },
+    {
+      "slug": "emergency-plumber",
+      "title": "Emergency Plumbing",
+      "icon": "zap",
+      "short_description": "24/7 emergency response for burst pipes, leaks, and severe clogs.",
+      "full_description": "Emergency plumbing services offer immediate solutions for urgent issues like burst pipes, leaks, and severe clogs. Available 24/7, our skilled plumbers respond quickly to minimise damage and restore plumbing function. Whether at home or business, prompt service ensures peace of mind.",
+      "href": "/services/emergency-plumber"
+    },
+    {
+      "slug": "central-heating",
+      "title": "Central Heating Installation",
+      "icon": "thermometer",
+      "short_description": "Professional central heating installation for homes and businesses.",
+      "full_description": "Our team installs complete central heating systems, from radiators to full pipework. We ensure every installation is safe, efficient, and designed to keep your property warm throughout the year.",
+      "href": "/services/central-heating"
+    },
+    {
+      "slug": "bathroom-plumbing",
+      "title": "Bathroom Plumbing",
+      "icon": "bath",
+      "short_description": "Complete bathroom plumbing services including installation and repair.",
+      "full_description": "From installing new bathroom suites to repairing existing fixtures, our team handles all aspects of bathroom plumbing with precision and care.",
+      "href": "/services/bathroom-plumbing"
+    },
+    {
+      "slug": "kitchen-plumbing",
+      "title": "Kitchen Plumbing",
+      "icon": "utensils",
+      "short_description": "Expert kitchen plumbing for sinks, dishwashers, and appliances.",
+      "full_description": "We install and repair all kitchen plumbing, including sinks, dishwashers, washing machines, and water supply lines, ensuring your kitchen functions perfectly.",
+      "href": "/services/kitchen-plumbing"
+    },
+    {
+      "slug": "shower-installation",
+      "title": "Shower Installation",
+      "icon": "shower-head",
+      "short_description": "Professional shower installation and repair services.",
+      "full_description": "Our plumbers install and repair all types of showers, from electric showers to thermostatic mixer showers. We ensure correct water pressure, temperature, and waterproofing for a perfect finish.",
+      "href": "/services/shower-installation"
+    },
+    {
+      "slug": "pipe-leak-repair",
+      "title": "Pipe Leak Repair",
+      "icon": "pipe",
+      "short_description": "Detect and repair pipe leaks before they cause serious damage.",
+      "full_description": "Using advanced leak detection technology, we locate and repair leaks in hidden or exposed pipework quickly. Early intervention prevents costly water damage and reduces waste.",
+      "href": "/services/pipe-leak-repair"
+    }
+  ],
+  "about": {
+    "headline": "Experienced Plumbers Ready to Help",
+    "body": "At KO Edmonton Plumbing and Heating Ltd, located in the heart of Edmonton, London, we offer top-quality plumbing services for both residential and commercial properties. With over 10 years of experience, our team of professional and courteous employees ensures that every interaction is seamless, from the initial call to the completion of your project.",
+    "highlights": [
+      { "label": "10+", "description": "Years of Experience" },
+      { "label": "24/7", "description": "Emergency Response" },
+      { "label": "5★", "description": "Customer Reviews" },
+      { "label": "100%", "description": "Satisfaction Guaranteed" }
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Sarah M.",
+      "rating": 5,
+      "text": "Called at 11pm for a burst pipe and they were here within 30 minutes. Absolute lifesavers. Would highly recommend KO Edmonton.",
+      "date": "2024-11-10"
+    },
+    {
+      "author": "James T.",
+      "rating": 5,
+      "text": "Boiler stopped working in winter. They came out quickly, diagnosed the issue, and had it fixed within a couple of hours. Great value.",
+      "date": "2024-12-03"
+    },
+    {
+      "author": "Priya K.",
+      "rating": 5,
+      "text": "Very professional and tidy. Fixed a persistent leak under the kitchen sink that two other plumbers couldn't sort. Brilliant service.",
+      "date": "2025-01-15"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you offer 24/7 emergency plumbing?",
+      "answer": "Yes. We are available 24 hours a day, 7 days a week including bank holidays for all plumbing emergencies."
+    },
+    {
+      "question": "What areas do you cover?",
+      "answer": "We serve Edmonton and the wider London Borough of Enfield, including surrounding North London postcodes."
+    },
+    {
+      "question": "Can I get a free quote?",
+      "answer": "Yes. Contact us by phone or email and we'll provide a free, no-obligation quote for your plumbing or heating job."
+    },
+    {
+      "question": "Are you Gas Safe registered?",
+      "answer": "Yes. All our engineers are Gas Safe registered, ensuring all gas and boiler work meets the highest safety standards."
+    }
+  ],
+  "navigation": {
+    "main": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/#about" },
+      { "label": "Services", "href": "/services" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "services_dropdown": [
+      { "label": "Emergency Plumber", "href": "/services/emergency-plumber" },
+      { "label": "Drain Cleaning", "href": "/services/drain-cleaning" },
+      { "label": "Boiler Repair", "href": "/services/boiler-repair-installation" },
+      { "label": "Leak Repair", "href": "/services/leak-repair" },
+      { "label": "Bathroom Plumbing", "href": "/services/bathroom-plumbing" }
+    ]
+  }
+}
+```
+
+---
+
+## API Route Layer: `/app/api/`
+
+Create the following API routes that read from the JSON file and return typed responses. This simulates a REST CMS API.
+
+### Routes to Build
+
+| Route | Method | Returns |
+|---|---|---|
+| `/api/business` | GET | Business info, hours, contact, social |
+| `/api/hero` | GET | Hero section content |
+| `/api/services` | GET | All services array |
+| `/api/services/[slug]` | GET | Single service by slug |
+| `/api/about` | GET | About section content |
+| `/api/reviews` | GET | All reviews |
+| `/api/faq` | GET | All FAQ items |
+| `/api/navigation` | GET | Navigation menu structure |
+
+### Example Route Pattern
+
+```typescript
+// app/api/services/route.ts
+import { NextResponse } from 'next/server'
+import siteData from '@/data/site.json'
+
+export async function GET() {
+  return NextResponse.json(siteData.services)
+}
+
+// app/api/services/[slug]/route.ts
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ slug: string }> }
+) {
+  const { slug } = await params
+  const service = siteData.services.find(s => s.slug === slug)
+  if (!service) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  return NextResponse.json(service)
+}
+```
+
+---
+
+## Data Fetching Library: `/lib/api.ts`
+
+Create a typed data fetching layer that calls the internal API routes. Use `fetch` with proper Next.js caching tags so pages revalidate correctly when the JSON is updated.
+
+```typescript
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+
+export async function getHero() { ... }
+export async function getAllServices() { ... }
+export async function getServiceBySlug(slug: string) { ... }
+export async function getAbout() { ... }
+export async function getReviews() { ... }
+export async function getFaq() { ... }
+export async function getBusiness() { ... }
+```
+
+---
+
+## TypeScript Types: `/lib/types.ts`
+
+Define all types derived from the JSON structure:
+
+```typescript
+export interface Business { name: string; phone: string; email: string; address: string; ... }
+export interface Service { slug: string; title: string; icon: string; short_description: string; full_description: string; href: string }
+export interface Review { author: string; rating: number; text: string; date: string }
+export interface FaqItem { question: string; answer: string }
+export interface HeroContent { headline: string; subheadline: string; body: string; cta_primary: CTA; cta_secondary: CTA; image: string }
+```
+
+---
+
+## Page Structure
+
+### Pages to Build
+
+**`/` — Homepage**
+Sections in order:
+1. **Hero** — Full-width with headline, body, two CTAs (Call Now + Get Quote), hero image
+2. **Services Grid** — 3-column grid of service cards with icon, title, short description, and link
+3. **About** — Two-column layout: stat highlights left, copy right
+4. **Reviews** — 3-column testimonial cards with star rating
+5. **FAQ** — Accordion component (use shadcn/ui Accordion)
+6. **Contact CTA** — Full-width banner with phone number and email
+
+**`/services` — Services Index**
+- Grid of all services (12 services, 3 columns on desktop)
+- Each card: icon, title, short description, "Learn More" link
+
+**`/services/[slug]` — Individual Service Page**
+- Full description
+- Related services sidebar
+- Call-to-action block
+
+**`/contact` — Contact Page**
+- Business details (address, phone, email, hours)
+- Google Maps embed (link to Google Maps listing: `https://www.google.com/maps?cid=3154480415399477925`)
+- Simple contact form (name, phone, message — static form for now)
+
+---
+
+## Design System & Visual Style
+
+### Color Palette
+Use a **professional navy + orange** scheme for a trades/maintenance brand:
+```css
+:root {
+  --primary: 215 85% 25%;         /* Deep navy blue */
+  --primary-foreground: 0 0% 98%;
+  --accent: 25 95% 53%;           /* Warm orange */
+  --accent-foreground: 0 0% 9%;
+  --background: 0 0% 100%;
+  --foreground: 215 25% 15%;
+  --muted: 215 20% 96%;
+  --muted-foreground: 215 15% 45%;
+  --border: 215 20% 88%;
+}
+```
+
+### Typography
+- Headings: Inter, bold/semibold, tight tracking
+- Body: Inter regular, relaxed line height
+- Service icon labels: medium weight
+
+### Component Patterns
+
+**Service Card:**
+```tsx
+<div className="border rounded-xl p-6 bg-card hover:shadow-md transition-shadow flex flex-col gap-3">
+  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+    <Icon className="text-accent" size={20} />
+  </div>
+  <h3 className="font-semibold text-lg">{service.title}</h3>
+  <p className="text-muted-foreground text-sm">{service.short_description}</p>
+  <Link href={service.href} className="text-primary font-medium text-sm mt-auto">
+    Learn more →
+  </Link>
+</div>
+```
+
+**Review Card:**
+```tsx
+<div className="border rounded-xl p-6 bg-muted/40 flex flex-col gap-3">
+  <div className="flex gap-1">{/* Star icons */}</div>
+  <p className="text-sm text-muted-foreground italic">"{review.text}"</p>
+  <p className="font-medium text-sm">{review.author}</p>
+</div>
+```
+
+**Hero:**
+- Large full-bleed section with background tint
+- Headline: `text-4xl md:text-6xl font-bold`
+- Accent CTA button: filled orange/amber
+- Phone CTA: outline style with phone icon
+
+---
+
+## Navigation Component
+
+Sticky top nav with:
+- Logo (text-based: "KO Edmonton" + subtext "Plumbing & Heating")
+- Desktop: horizontal menu links + Services dropdown
+- Mobile: hamburger sheet (shadcn/ui Sheet)
+- Prominent "Call Now" button always visible: `07888 862245`
+
+---
+
+## Footer Component
+
+Three-column layout:
+- **Col 1:** Logo, tagline, social links (Facebook, Twitter/X)
+- **Col 2:** Quick links (Home, About, Services, Contact)
+- **Col 3:** Contact details (phone, email, address, hours badge "Open 24/7")
+- Bottom bar: copyright + dark mode toggle
+
+---
+
+## SEO & Metadata
+
+For each page, generate metadata using Next.js `generateMetadata`. Pull title, description, and OG image from the API data.
+
+```typescript
+// Homepage metadata example
+export const metadata: Metadata = {
+  title: "Emergency Plumber Edmonton, London | KO Edmonton Plumbing",
+  description: "KO Edmonton Plumbing and Heating Ltd — trusted local plumbers available 24/7. Leak repair, boiler installation, drain cleaning and more.",
+  openGraph: {
+    images: [{ url: hero.image, width: 1200, height: 630 }]
+  }
+}
+```
+
+---
+
+## Additional Requirements
+
+1. **`site.config.ts`** — Site-wide config (domain, name, phone) matching the pattern in the codebase
+2. **`menu.config.ts`** — Navigation structure pulled from JSON
+3. **Revalidation:** Set `revalidate = 3600` on all pages (the JSON is local so this is mostly for cache management)
+4. **Error handling:** `not-found.tsx` for missing service slugs
+5. **Accessibility:** All interactive elements must have proper `aria-label` attributes; phone links use `tel:` protocol
+6. **Performance:** Use `next/image` for all images with proper `width`, `height`, and `alt` attributes
+7. **Mobile-first responsive:** All grid layouts collapse cleanly at mobile breakpoints
+8. **Emergency Banner (optional):** Sticky bottom bar on mobile showing "Emergency? Call 07888 862245" with tap-to-call
+
+---
+
+## File Structure
+
+```
+├── app/
+│   ├── api/
+│   │   ├── business/route.ts
+│   │   ├── hero/route.ts
+│   │   ├── services/route.ts
+│   │   ├── services/[slug]/route.ts
+│   │   ├── about/route.ts
+│   │   ├── reviews/route.ts
+│   │   └── faq/route.ts
+│   ├── services/
+│   │   ├── page.tsx
+│   │   └── [slug]/page.tsx
+│   ├── contact/
+│   │   └── page.tsx
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── not-found.tsx
+├── components/
+│   ├── layout/
+│   │   ├── nav.tsx
+│   │   └── footer.tsx
+│   ├── sections/
+│   │   ├── hero.tsx
+│   │   ├── services-grid.tsx
+│   │   ├── about.tsx
+│   │   ├── reviews.tsx
+│   │   ├── faq.tsx
+│   │   └── contact-cta.tsx
+│   ├── cards/
+│   │   ├── service-card.tsx
+│   │   └── review-card.tsx
+│   └── craft.tsx
+├── data/
+│   └── site.json
+├── lib/
+│   ├── api.ts
+│   ├── types.ts
+│   ├── utils.ts
+│   └── metadata.ts
+├── site.config.ts
+└── menu.config.ts
+```
+
+---
+
+## Business Details Reference (from source JSON)
+
+- **Company:** KO Edmonton Plumbing and Heating Ltd
+- **Phone:** 07888 862245
+- **Email:** bookings@plumberedmonton.co.uk
+- **Address:** 82 Galahad Rd, London N9 9WL
+- **Google Maps:** https://www.google.com/maps?cid=3154480415399477925
+- **Facebook:** https://www.facebook.com/profile.php?id=61564830341051
+- **Twitter/X:** https://x.com/koedmontonplumb
+- **Hours:** Open 24 hours, 7 days a week
+- **Services:** Emergency Plumber, Drainage Service, Blocked Drains, Shower Installation, Washing Machine Installation, Central Heating Installation, Dishwasher Installation, Boiler Installation and Repair, Bathroom Plumbing, Kitchen Plumbing, Tap Repair and Replacement, Pipe Leak Repair, Toilet Repair and Replacement
