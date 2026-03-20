@@ -1,62 +1,100 @@
-import { Section, Container } from "@/components/craft";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { mainMenu, contentMenu } from "@/menu.config";
-import { siteConfig } from "@/site.config";
-import Logo from "@/public/logo.svg";
-import Image from "next/image";
 import Link from "next/link";
+import { Phone, Mail, MapPin, Clock, Facebook, Twitter } from "lucide-react";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { siteConfig } from "@/site.config";
+import { mainMenu } from "@/menu.config";
 
 export function Footer() {
   return (
-    <footer>
-      <Section>
-        <Container className="grid md:grid-cols-[1.5fr_0.5fr_0.5fr] gap-12">
-          <div className="flex flex-col gap-6 not-prose">
-            <Link href="/">
-              <h3 className="sr-only">{siteConfig.site_name}</h3>
-              <Image
-                src={Logo}
-                alt="Logo"
-                className="dark:invert"
-                width={42}
-                height={26.44}
-              />
-            </Link>
-            <p>{siteConfig.site_description}</p>
-          </div>
-          <div className="flex flex-col gap-2 text-sm">
-            <h5 className="font-medium text-base">Website</h5>
-            {Object.entries(mainMenu).map(([key, href]) => (
-              <Link
-                className="hover:underline underline-offset-4"
-                key={href}
-                href={href}
+    <footer className="bg-primary text-primary-foreground mt-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <div className="grid md:grid-cols-3 gap-10">
+          <div className="flex flex-col gap-4">
+            <div>
+              <p className="font-bold text-lg leading-tight">KO Edmonton</p>
+              <p className="text-sm opacity-80">Plumbing &amp; Heating Ltd</p>
+            </div>
+            <p className="text-sm opacity-75 leading-relaxed">
+              Trusted local plumbers serving Edmonton, London. Available 24 hours a day, 7 days a week.
+            </p>
+            <div className="flex gap-3 mt-1">
+              <a
+                href="https://www.facebook.com/profile.php?id=61564830341051"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Facebook page"
+                className="opacity-75 hover:opacity-100 transition-opacity"
               >
-                {key.charAt(0).toUpperCase() + key.slice(1)}
+                <Facebook size={20} />
+              </a>
+              <a
+                href="https://x.com/koedmontonplumb"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit our Twitter/X profile"
+                className="opacity-75 hover:opacity-100 transition-opacity"
+              >
+                <Twitter size={20} />
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <h3 className="font-semibold text-sm uppercase tracking-wider opacity-60">Quick Links</h3>
+            {Object.entries(mainMenu).map(([label, href]) => (
+              <Link
+                key={label}
+                href={href}
+                className="text-sm opacity-80 hover:opacity-100 transition-opacity hover:underline underline-offset-4"
+              >
+                {label}
               </Link>
             ))}
           </div>
-          <div className="flex flex-col gap-2 text-sm">
-            <h5 className="font-medium text-base">Blog</h5>
-            {Object.entries(contentMenu).map(([key, href]) => (
-              <Link
-                className="hover:underline underline-offset-4"
-                key={href}
-                href={href}
-              >
-                {key.charAt(0).toUpperCase() + key.slice(1)}
-              </Link>
-            ))}
+
+          <div className="flex flex-col gap-3">
+            <h3 className="font-semibold text-sm uppercase tracking-wider opacity-60">Contact Us</h3>
+            <a
+              href={`tel:${siteConfig.phone}`}
+              className="flex items-center gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"
+              aria-label={`Call ${siteConfig.phone_display}`}
+            >
+              <Phone size={15} />
+              {siteConfig.phone_display}
+            </a>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="flex items-center gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"
+            >
+              <Mail size={15} />
+              {siteConfig.email}
+            </a>
+            <a
+              href={siteConfig.maps_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2 text-sm opacity-80 hover:opacity-100 transition-opacity"
+              aria-label="View our address on Google Maps"
+            >
+              <MapPin size={15} className="mt-0.5 shrink-0" />
+              {siteConfig.address}
+            </a>
+            <div className="flex items-center gap-2 text-sm opacity-80">
+              <Clock size={15} />
+              Open 24 hours, 7 days a week
+            </div>
           </div>
-        </Container>
-        <Container className="border-t not-prose flex flex-col md:flex-row md:gap-2 gap-6 justify-between md:items-center">
-          <ThemeToggle />
-          <p className="text-muted-foreground">
-            &copy; <a href="https://9d8.dev">9d8</a>. All rights reserved.
-            2025-present.
+        </div>
+      </div>
+
+      <div className="border-t border-primary-foreground/20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-xs opacity-60">
+            &copy; {new Date().getFullYear()} KO Edmonton Plumbing and Heating Ltd. All rights reserved.
           </p>
-        </Container>
-      </Section>
+          <ThemeToggle />
+        </div>
+      </div>
     </footer>
   );
 }

@@ -1,12 +1,14 @@
-// Define the menu items
 export const mainMenu = {
-  home: "/",
-  about: "https://github.com/9d8dev/next-wp",
-  blog: "/posts",
+  Home: "/",
+  About: "/#about",
+  Services: "/services",
+  Contact: "/contact",
 };
 
-export const contentMenu = {
-  categories: "/posts/categories",
-  tags: "/posts/tags",
-  authors: "/posts/authors",
+export const servicesMenu = {
+  "Emergency Plumber": "/services/emergency-plumber",
+  "Drain Cleaning": "/services/drain-cleaning",
+  "Boiler Repair": "/services/boiler-repair-installation",
+  "Leak Repair": "/services/leak-repair",
+  "Bathroom Plumbing": "/services/bathroom-plumbing",
 };

@@ -1,0 +1,187 @@
+{
+  "business": {
+    "name": "KO Edmonton Plumbing and Heating Ltd",
+    "tagline": "Your Trusted Local Plumbers in Edmonton, London",
+    "phone": "07888 862245",
+    "email": "bookings@plumberedmonton.co.uk",
+    "address": "82 Galahad Rd, London N9 9WL",
+    "area": "Edmonton, London Borough of Enfield",
+    "hours": "Open 24 hours, 7 days a week",
+    "founded": "Over 10 years of experience",
+    "logo": "/images/logo.png",
+    "og_image": "https://assets.cdn.filesafe.space/DbcoegXHS3OWEMS2tXZe/media/67d1f9d79138271b48e93d1d.jpeg",
+    "social": {
+      "facebook": "https://www.facebook.com/profile.php?id=61564830341051",
+      "twitter": "https://x.com/koedmontonplumb"
+    }
+  },
+  "hero": {
+    "headline": "Plumbers Edmonton | KO Edmonton Plumbing and Heating Ltd",
+    "subheadline": "Looking for a trusted plumbing company near you in Edmonton?",
+    "body": "At KO Edmonton Plumbing and Heating Ltd, we're proud to be an independent, top-rated local business that's open now and ready to help 24 hours a day. Whether it's a leaky water line, clogged drain, or a full-scale installation, our team provides reliable residential plumbing services at a fair cost, with online estimates available for your convenience.",
+    "cta_primary": { "label": "Call Us Now", "href": "tel:07888862245" },
+    "cta_secondary": { "label": "Get a Free Quote", "href": "/contact" },
+    "image": "https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/DbcoegXHS3OWEMS2tXZe/media/67d1f9d79138271b48e93d1d.jpeg"
+  },
+  "services": [
+    {
+      "slug": "leak-repair",
+      "title": "Leak Repair",
+      "icon": "droplets",
+      "short_description": "Fast identification and repair of water leaks in pipes, taps, and fixtures.",
+      "full_description": "Leak repair services quickly identify and fix water leaks in pipes, taps, and fixtures. Skilled plumbers use advanced tools to detect hidden leaks and prevent water damage. Timely repairs reduce water waste, lower utility bills, and protect your home or business from costly structural issues.",
+      "href": "/services/leak-repair"
+    },
+    {
+      "slug": "drain-cleaning",
+      "title": "Drain Cleaning",
+      "icon": "filter",
+      "short_description": "Remove clogs and buildup from pipes, restoring proper water flow.",
+      "full_description": "Drain cleaning services remove clogs and buildup from pipes, restoring proper water flow. We use drain snakes and hydro-jetting to clear debris and prevent blockages. Regular cleaning reduces foul odours, prevents backups, and keeps your plumbing system running smoothly.",
+      "href": "/services/drain-cleaning"
+    },
+    {
+      "slug": "blocked-drains",
+      "title": "Blocked Drains",
+      "icon": "alert-circle",
+      "short_description": "Expert blocked drain clearing for residential and commercial properties.",
+      "full_description": "Blocked drains can cause serious disruption and water damage. Our team uses professional equipment to locate and clear blockages quickly and efficiently.",
+      "href": "/services/blocked-drains"
+    },
+    {
+      "slug": "boiler-repair-installation",
+      "title": "Boiler Repair & Installation",
+      "icon": "flame",
+      "short_description": "Ensure reliable heating and hot water with expert boiler services.",
+      "full_description": "Boiler repair and installation services ensure reliable heating and hot water. Expert plumbers fix leaks, pressure issues, and faulty parts. New boiler installations improve energy efficiency and reduce costs. Professional service ensures safe, consistent heating for homes and businesses year-round.",
+      "href": "/services/boiler-repair-installation"
+    },
+    {
+      "slug": "toilet-repair-replacement",
+      "title": "Toilet Repair & Replacement",
+      "icon": "wrench",
+      "short_description": "Fix leaks, clogs, and flushing issues or install a new toilet.",
+      "full_description": "Toilet repair and installation services fix leaks, clogs, and flushing issues, ensuring reliable performance. Skilled plumbers replace faulty parts, seal leaks, or install new toilets efficiently. Quality service prevents water waste and maintains a clean, efficient bathroom.",
+      "href": "/services/toilet-repair-replacement"
+    },
+    {
+      "slug": "tap-repair-replacement",
+      "title": "Tap Repair & Replacement",
+      "icon": "droplet",
+      "short_description": "Fix leaks, drips, and faulty fixtures or install brand new taps.",
+      "full_description": "Tap repair and installation services fix leaks, drips, and faulty fixtures. Professionals replace worn-out washers, seals, or install new taps to enhance functionality and style. Expert service helps prevent water wastage and reduce utility bills.",
+      "href": "/services/tap-repair-replacement"
+    },
+    {
+      "slug": "emergency-plumber",
+      "title": "Emergency Plumbing",
+      "icon": "zap",
+      "short_description": "24/7 emergency response for burst pipes, leaks, and severe clogs.",
+      "full_description": "Emergency plumbing services offer immediate solutions for urgent issues like burst pipes, leaks, and severe clogs. Available 24/7, our skilled plumbers respond quickly to minimise damage and restore plumbing function. Whether at home or business, prompt service ensures peace of mind.",
+      "href": "/services/emergency-plumber"
+    },
+    {
+      "slug": "central-heating",
+      "title": "Central Heating Installation",
+      "icon": "thermometer",
+      "short_description": "Professional central heating installation for homes and businesses.",
+      "full_description": "Our team installs complete central heating systems, from radiators to full pipework. We ensure every installation is safe, efficient, and designed to keep your property warm throughout the year.",
+      "href": "/services/central-heating"
+    },
+    {
+      "slug": "bathroom-plumbing",
+      "title": "Bathroom Plumbing",
+      "icon": "bath",
+      "short_description": "Complete bathroom plumbing services including installation and repair.",
+      "full_description": "From installing new bathroom suites to repairing existing fixtures, our team handles all aspects of bathroom plumbing with precision and care.",
+      "href": "/services/bathroom-plumbing"
+    },
+    {
+      "slug": "kitchen-plumbing",
+      "title": "Kitchen Plumbing",
+      "icon": "utensils",
+      "short_description": "Expert kitchen plumbing for sinks, dishwashers, and appliances.",
+      "full_description": "We install and repair all kitchen plumbing, including sinks, dishwashers, washing machines, and water supply lines, ensuring your kitchen functions perfectly.",
+      "href": "/services/kitchen-plumbing"
+    },
+    {
+      "slug": "shower-installation",
+      "title": "Shower Installation",
+      "icon": "shower-head",
+      "short_description": "Professional shower installation and repair services.",
+      "full_description": "Our plumbers install and repair all types of showers, from electric showers to thermostatic mixer showers. We ensure correct water pressure, temperature, and waterproofing for a perfect finish.",
+      "href": "/services/shower-installation"
+    },
+    {
+      "slug": "pipe-leak-repair",
+      "title": "Pipe Leak Repair",
+      "icon": "wrench",
+      "short_description": "Detect and repair pipe leaks before they cause serious damage.",
+      "full_description": "Using advanced leak detection technology, we locate and repair leaks in hidden or exposed pipework quickly. Early intervention prevents costly water damage and reduces waste.",
+      "href": "/services/pipe-leak-repair"
+    }
+  ],
+  "about": {
+    "headline": "Experienced Plumbers Ready to Help",
+    "body": "At KO Edmonton Plumbing and Heating Ltd, located in the heart of Edmonton, London, we offer top-quality plumbing services for both residential and commercial properties. With over 10 years of experience, our team of professional and courteous employees ensures that every interaction is seamless, from the initial call to the completion of your project.",
+    "highlights": [
+      { "label": "10+", "description": "Years of Experience" },
+      { "label": "24/7", "description": "Emergency Response" },
+      { "label": "5★", "description": "Customer Reviews" },
+      { "label": "100%", "description": "Satisfaction Guaranteed" }
+    ]
+  },
+  "reviews": [
+    {
+      "author": "Sarah M.",
+      "rating": 5,
+      "text": "Called at 11pm for a burst pipe and they were here within 30 minutes. Absolute lifesavers. Would highly recommend KO Edmonton.",
+      "date": "2024-11-10"
+    },
+    {
+      "author": "James T.",
+      "rating": 5,
+      "text": "Boiler stopped working in winter. They came out quickly, diagnosed the issue, and had it fixed within a couple of hours. Great value.",
+      "date": "2024-12-03"
+    },
+    {
+      "author": "Priya K.",
+      "rating": 5,
+      "text": "Very professional and tidy. Fixed a persistent leak under the kitchen sink that two other plumbers couldn't sort. Brilliant service.",
+      "date": "2025-01-15"
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you offer 24/7 emergency plumbing?",
+      "answer": "Yes. We are available 24 hours a day, 7 days a week including bank holidays for all plumbing emergencies."
+    },
+    {
+      "question": "What areas do you cover?",
+      "answer": "We serve Edmonton and the wider London Borough of Enfield, including surrounding North London postcodes."
+    },
+    {
+      "question": "Can I get a free quote?",
+      "answer": "Yes. Contact us by phone or email and we'll provide a free, no-obligation quote for your plumbing or heating job."
+    },
+    {
+      "question": "Are you Gas Safe registered?",
+      "answer": "Yes. All our engineers are Gas Safe registered, ensuring all gas and boiler work meets the highest safety standards."
+    }
+  ],
+  "navigation": {
+    "main": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/#about" },
+      { "label": "Services", "href": "/services" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "services_dropdown": [
+      { "label": "Emergency Plumber", "href": "/services/emergency-plumber" },
+      { "label": "Drain Cleaning", "href": "/services/drain-cleaning" },
+      { "label": "Boiler Repair", "href": "/services/boiler-repair-installation" },
+      { "label": "Leak Repair", "href": "/services/leak-repair" },
+      { "label": "Bathroom Plumbing", "href": "/services/bathroom-plumbing" }
+    ]
+  }
+}
