@@ -89,9 +89,17 @@ export function Footer() {
 
       <div className="border-t">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} KO Edmonton Plumbing and Heating Ltd. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <p className="text-xs text-muted-foreground">
+              &copy; {new Date().getFullYear()} KO Edmonton Plumbing and Heating Ltd. All rights reserved.
+            </p>
+            <Link
+              href="/terms"
+              className="text-xs text-muted-foreground hover:text-primary transition-colors hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              Terms &amp; Conditions
+            </Link>
+          </div>
           <ThemeToggle />
         </div>
       </div>

@@ -70,8 +70,7 @@ export function Hero({ hero }: HeroProps) {
             <Button
               asChild
               size="lg"
-              variant="outline"
-              className="border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10 font-semibold text-base"
+              className="bg-white text-primary hover:bg-white/90 font-semibold text-base shadow-lg"
             >
               <Link href={hero.cta_secondary.href}>
                 {hero.cta_secondary.label}
